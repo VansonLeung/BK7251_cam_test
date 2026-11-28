@@ -1,0 +1,7 @@
+vendor/
+.venv/
+artifacts/
+projects/ipcam/build/
+__pycache__/
+.DS_Store
+/projects/ipcam/ap/web_assets.h

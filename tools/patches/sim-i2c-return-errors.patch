@@ -1,0 +1,21 @@
+diff --git a/ap/middleware/driver/i2c/sim_i2c_driver.c b/ap/middleware/driver/i2c/sim_i2c_driver.c
+index 7526948e..87250eea 100644
+--- a/ap/middleware/driver/i2c/sim_i2c_driver.c
++++ b/ap/middleware/driver/i2c/sim_i2c_driver.c
+@@ -685,14 +685,12 @@ bk_err_t bk_i2c_master_read_v2(i2c_id_t id, uint32_t dev_addr, uint8_t *data, ui
+ // For non-CONFIG_SIM_I2C_HW_BOARD_V3: Export sim_i2c_* functions
+ bk_err_t sim_i2c_memory_write(i2c_id_t id, const i2c_mem_param_t *mem_param)
+ {
+-	I2cMemWrite(id, mem_param);
+-	return BK_OK;
++	return I2cMemWrite(id, mem_param) ? BK_OK : BK_FAIL;
+ }
+ 
+ bk_err_t sim_i2c_memory_read(i2c_id_t id, const i2c_mem_param_t *mem_param)
+ {
+-	I2cMemRead(id, mem_param);
+-	return BK_OK;
++	return I2cMemRead(id, mem_param) ? BK_OK : BK_FAIL;
+ }
+ 
+ bk_err_t sim_i2c_init(i2c_id_t id, const i2c_config_t *cfg)

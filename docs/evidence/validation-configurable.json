@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-28",
+  "firmware_sha256": "e20d754876ab2e97e146504a3f37bcee14d9a5d53a097d7fd74ed16e86082f3a",
+  "installed_codec": "h264",
+  "resolution": [
+    640,
+    480
+  ],
+  "target_fps": 15,
+  "measured_capture_fps": 15.6,
+  "mclk_mhz": 15,
+  "sensor_pll": "0x84",
+  "sensor_sync": "0x03",
+  "final_boot_frames": 251,
+  "final_boot_invalid_frames": 0,
+  "final_boot_evidence": [
+    "configurable-final-boot.log",
+    "configurable-final-diag.log"
+  ],
+  "persistent_settings": "H.264/15 FPS restored on final firmware reset; two preceding resets also passed with the same encoder implementation",
+  "phone_playback": "User confirmed H.264 plays clearly and continuously",
+  "decoder_validation": {
+    "hardware_clip": "h264-release-clip.h264",
+    "decoded_frames": 4,
+    "profile": "Baseline",
+    "strict_ffmpeg_decode": "passed",
+    "browser_muxer_output": "h264-release-player.mp4",
+    "browser_muxer_strict_ffmpeg_decode": "passed",
+    "scope": "Clip captured from preceding build with identical encoder and muxer code; final build changes HTTP client admission"
+  },
+  "http_host_tests": {
+    "passed": 9,
+    "log": "http-release-tests.log"
+  },
+  "rate_25_fps": "Experimental: brief burst achieved; reliable startup and continuous capture not achieved",
+  "limitations": "Capture FPS is distinct from rendered FPS; long-duration and power-cycle testing not performed"
+}

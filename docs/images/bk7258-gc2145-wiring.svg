@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160">
+<rect width="1600" height="1160" fill="#f6f8fb"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#172534} .title{font-size:38px;font-weight:700}.sub{font-size:23px;fill:#45576b}.label{font-size:21px;font-weight:700}.pin{font-size:20px;font-weight:700}.small{font-size:19px;fill:#45576b}.th{font-size:22px;font-weight:700}.td{font-size:25px}.bold{font-weight:700}</style>
+<text x="40" y="65" class="title">BK7258 NiceMCU-WB5E + GC2145</text>
+<text x="40" y="104" class="sub">Corrected wiring guide · component side facing you · antenna at top, USB-C at bottom</text>
+<rect x="40" y="126" width="1520" height="48" rx="10" fill="#fff0d9"/>
+<text x="62" y="157" class="label" style="fill:#92400e">POWER OFF before rewiring. Follow the P labels, not header row numbers.</text>
+<text x="40" y="216" class="label">BOARD HEADER LOCATIONS</text>
+<text x="40" y="246" class="small">Only the GPIOs used by the camera are labeled.</text>
+<rect x="226" y="267" width="346" height="608" rx="28" fill="#18242d" stroke="#374957" stroke-width="3"/>
+<rect x="310" y="309" width="180" height="170" rx="5" fill="#89949b" stroke="#d7a849" stroke-width="8"/>
+<text x="400" y="388" text-anchor="middle" class="label" style="fill:white">BK7258</text>
+<text x="400" y="421" text-anchor="middle" class="small" style="fill:white">WB5E module</text>
+<path d="M310 296v-18h30v18h30v-18h30v18h30v-18h30v18" fill="none" stroke="#b7c6cc" stroke-width="5"/>
+<rect x="365" y="838" width="70" height="48" rx="8" fill="#c3cdd4" stroke="#718291" stroke-width="3"/>
+<rect x="374" y="851" width="52" height="20" rx="7" fill="#1b2730"/>
+<text x="400" y="917" text-anchor="middle" class="label">USB-C</text>
+<text x="40" y="284" class="small">Outer</text><text x="140" y="284" class="small">Inner</text>
+<text x="612" y="284" class="small">Outer</text><circle cx="244" cy="315" r="7" fill="#ccd5dc"/><circle cx="270" cy="315" r="7" fill="#ccd5dc"/><circle cx="528" cy="315" r="7" fill="#ccd5dc"/><circle cx="554" cy="315" r="7" fill="#ccd5dc"/><path d="M122 315H244" stroke="#c2410c" stroke-width="2"/>
+  <rect x="28" y="303" width="94" height="24" rx="5" fill="white" stroke="#c2410c" stroke-width="2"/>
+  <text x="75" y="322" text-anchor="middle" class="pin" style="fill:#c2410c">P27</text>
+  <circle cx="244" cy="315" r="8" fill="#c2410c" stroke="white" stroke-width="2"/><circle cx="244" cy="343" r="7" fill="#ccd5dc"/><circle cx="270" cy="343" r="7" fill="#ccd5dc"/><circle cx="528" cy="343" r="7" fill="#ccd5dc"/><circle cx="554" cy="343" r="7" fill="#ccd5dc"/><path d="M122 343H244" stroke="#c2410c" stroke-width="2"/>
+  <rect x="28" y="331" width="94" height="24" rx="5" fill="white" stroke="#c2410c" stroke-width="2"/>
+  <text x="75" y="350" text-anchor="middle" class="pin" style="fill:#c2410c">P29</text>
+  <circle cx="244" cy="343" r="8" fill="#c2410c" stroke="white" stroke-width="2"/><circle cx="244" cy="371" r="7" fill="#ccd5dc"/><circle cx="270" cy="371" r="7" fill="#ccd5dc"/><circle cx="528" cy="371" r="7" fill="#ccd5dc"/><circle cx="554" cy="371" r="7" fill="#ccd5dc"/><path d="M122 371H244" stroke="#c2410c" stroke-width="2"/>
+  <rect x="28" y="359" width="94" height="24" rx="5" fill="white" stroke="#c2410c" stroke-width="2"/>
+  <text x="75" y="378" text-anchor="middle" class="pin" style="fill:#c2410c">P30</text>
+  <circle cx="244" cy="371" r="8" fill="#c2410c" stroke="white" stroke-width="2"/><circle cx="244" cy="399" r="7" fill="#ccd5dc"/><circle cx="270" cy="399" r="7" fill="#ccd5dc"/><circle cx="528" cy="399" r="7" fill="#ccd5dc"/><circle cx="554" cy="399" r="7" fill="#ccd5dc"/><path d="M122 399H244" stroke="#c2410c" stroke-width="2"/>
+  <rect x="28" y="387" width="94" height="24" rx="5" fill="white" stroke="#c2410c" stroke-width="2"/>
+  <text x="75" y="406" text-anchor="middle" class="pin" style="fill:#c2410c">P31</text>
+  <circle cx="244" cy="399" r="8" fill="#c2410c" stroke="white" stroke-width="2"/><path d="M229 387H258L270 399" stroke="#15803d" stroke-width="2"/>
+  <rect x="135" y="387" width="94" height="24" rx="5" fill="white" stroke="#15803d" stroke-width="2"/>
+  <text x="182" y="406" text-anchor="middle" class="pin" style="fill:#15803d">P21</text>
+  <circle cx="270" cy="399" r="8" fill="#15803d" stroke="white" stroke-width="2"/><circle cx="244" cy="427" r="7" fill="#ccd5dc"/><circle cx="270" cy="427" r="7" fill="#ccd5dc"/><circle cx="528" cy="427" r="7" fill="#ccd5dc"/><circle cx="554" cy="427" r="7" fill="#ccd5dc"/><path d="M122 427H244" stroke="#0369a1" stroke-width="2"/>
+  <rect x="28" y="415" width="94" height="24" rx="5" fill="white" stroke="#0369a1" stroke-width="2"/>
+  <text x="75" y="434" text-anchor="middle" class="pin" style="fill:#0369a1">P32</text>
+  <circle cx="244" cy="427" r="8" fill="#0369a1" stroke="white" stroke-width="2"/><path d="M229 415H258L270 427" stroke="#15803d" stroke-width="2"/>
+  <rect x="135" y="415" width="94" height="24" rx="5" fill="white" stroke="#15803d" stroke-width="2"/>
+  <text x="182" y="434" text-anchor="middle" class="pin" style="fill:#15803d">P22</text>
+  <circle cx="270" cy="427" r="8" fill="#15803d" stroke="white" stroke-width="2"/><circle cx="244" cy="455" r="7" fill="#ccd5dc"/><circle cx="270" cy="455" r="7" fill="#ccd5dc"/><circle cx="528" cy="455" r="7" fill="#ccd5dc"/><circle cx="554" cy="455" r="7" fill="#ccd5dc"/><path d="M122 455H244" stroke="#0369a1" stroke-width="2"/>
+  <rect x="28" y="443" width="94" height="24" rx="5" fill="white" stroke="#0369a1" stroke-width="2"/>
+  <text x="75" y="462" text-anchor="middle" class="pin" style="fill:#0369a1">P33</text>
+  <circle cx="244" cy="455" r="8" fill="#0369a1" stroke="white" stroke-width="2"/><path d="M229 443H258L270 455" stroke="#15803d" stroke-width="2"/>
+  <rect x="135" y="443" width="94" height="24" rx="5" fill="white" stroke="#15803d" stroke-width="2"/>
+  <text x="182" y="462" text-anchor="middle" class="pin" style="fill:#15803d">P23</text>
+  <circle cx="270" cy="455" r="8" fill="#15803d" stroke="white" stroke-width="2"/><path d="M554 455H600" stroke="#0369a1" stroke-width="2"/>
+  <rect x="600" y="443" width="94" height="24" rx="5" fill="white" stroke="#0369a1" stroke-width="2"/>
+  <text x="647" y="462" text-anchor="middle" class="pin" style="fill:#0369a1">P36</text>
+  <circle cx="554" cy="455" r="8" fill="#0369a1" stroke="white" stroke-width="2"/><circle cx="244" cy="483" r="7" fill="#ccd5dc"/><circle cx="270" cy="483" r="7" fill="#ccd5dc"/><circle cx="528" cy="483" r="7" fill="#ccd5dc"/><circle cx="554" cy="483" r="7" fill="#ccd5dc"/><path d="M122 483H244" stroke="#0369a1" stroke-width="2"/>
+  <rect x="28" y="471" width="94" height="24" rx="5" fill="white" stroke="#0369a1" stroke-width="2"/>
+  <text x="75" y="490" text-anchor="middle" class="pin" style="fill:#0369a1">P34</text>
+  <circle cx="244" cy="483" r="8" fill="#0369a1" stroke="white" stroke-width="2"/><path d="M229 471H258L270 483" stroke="#15803d" stroke-width="2"/>
+  <rect x="135" y="471" width="94" height="24" rx="5" fill="white" stroke="#15803d" stroke-width="2"/>
+  <text x="182" y="490" text-anchor="middle" class="pin" style="fill:#15803d">P24</text>
+  <circle cx="270" cy="483" r="8" fill="#15803d" stroke="white" stroke-width="2"/><circle cx="244" cy="511" r="7" fill="#ccd5dc"/><circle cx="270" cy="511" r="7" fill="#ccd5dc"/><circle cx="528" cy="511" r="7" fill="#ccd5dc"/><circle cx="554" cy="511" r="7" fill="#ccd5dc"/><path d="M122 511H244" stroke="#0369a1" stroke-width="2"/>
+  <rect x="28" y="499" width="94" height="24" rx="5" fill="white" stroke="#0369a1" stroke-width="2"/>
+  <text x="75" y="518" text-anchor="middle" class="pin" style="fill:#0369a1">P35</text>
+  <circle cx="244" cy="511" r="8" fill="#0369a1" stroke="white" stroke-width="2"/><circle cx="244" cy="539" r="7" fill="#ccd5dc"/><circle cx="270" cy="539" r="7" fill="#ccd5dc"/><circle cx="528" cy="539" r="7" fill="#ccd5dc"/><circle cx="554" cy="539" r="7" fill="#ccd5dc"/><path d="M122 539H244" stroke="#0369a1" stroke-width="2"/>
+  <rect x="28" y="527" width="94" height="24" rx="5" fill="white" stroke="#0369a1" stroke-width="2"/>
+  <text x="75" y="546" text-anchor="middle" class="pin" style="fill:#0369a1">P37</text>
+  <circle cx="244" cy="539" r="8" fill="#0369a1" stroke="white" stroke-width="2"/><circle cx="244" cy="567" r="7" fill="#ccd5dc"/><circle cx="270" cy="567" r="7" fill="#ccd5dc"/><circle cx="528" cy="567" r="7" fill="#ccd5dc"/><circle cx="554" cy="567" r="7" fill="#ccd5dc"/><path d="M122 567H244" stroke="#0369a1" stroke-width="2"/>
+  <rect x="28" y="555" width="94" height="24" rx="5" fill="white" stroke="#0369a1" stroke-width="2"/>
+  <text x="75" y="574" text-anchor="middle" class="pin" style="fill:#0369a1">P38</text>
+  <circle cx="244" cy="567" r="8" fill="#0369a1" stroke="white" stroke-width="2"/><circle cx="244" cy="595" r="7" fill="#ccd5dc"/><circle cx="270" cy="595" r="7" fill="#ccd5dc"/><circle cx="528" cy="595" r="7" fill="#ccd5dc"/><circle cx="554" cy="595" r="7" fill="#ccd5dc"/><circle cx="244" cy="623" r="7" fill="#ccd5dc"/><circle cx="270" cy="623" r="7" fill="#ccd5dc"/><circle cx="528" cy="623" r="7" fill="#ccd5dc"/><circle cx="554" cy="623" r="7" fill="#ccd5dc"/><circle cx="244" cy="651" r="7" fill="#ccd5dc"/><circle cx="270" cy="651" r="7" fill="#ccd5dc"/><circle cx="528" cy="651" r="7" fill="#ccd5dc"/><circle cx="554" cy="651" r="7" fill="#ccd5dc"/><path d="M122 651H244" stroke="#0369a1" stroke-width="2"/>
+  <rect x="28" y="639" width="94" height="24" rx="5" fill="white" stroke="#0369a1" stroke-width="2"/>
+  <text x="75" y="658" text-anchor="middle" class="pin" style="fill:#0369a1">P39</text>
+  <circle cx="244" cy="651" r="8" fill="#0369a1" stroke="white" stroke-width="2"/><circle cx="244" cy="679" r="7" fill="#ccd5dc"/><circle cx="270" cy="679" r="7" fill="#ccd5dc"/><circle cx="528" cy="679" r="7" fill="#ccd5dc"/><circle cx="554" cy="679" r="7" fill="#ccd5dc"/><circle cx="244" cy="707" r="7" fill="#ccd5dc"/><circle cx="270" cy="707" r="7" fill="#ccd5dc"/><circle cx="528" cy="707" r="7" fill="#ccd5dc"/><circle cx="554" cy="707" r="7" fill="#ccd5dc"/><circle cx="244" cy="735" r="7" fill="#ccd5dc"/><circle cx="270" cy="735" r="7" fill="#ccd5dc"/><circle cx="528" cy="735" r="7" fill="#ccd5dc"/><circle cx="554" cy="735" r="7" fill="#ccd5dc"/><circle cx="244" cy="763" r="7" fill="#ccd5dc"/><circle cx="270" cy="763" r="7" fill="#ccd5dc"/><circle cx="528" cy="763" r="7" fill="#ccd5dc"/><circle cx="554" cy="763" r="7" fill="#ccd5dc"/><circle cx="244" cy="791" r="7" fill="#ccd5dc"/><circle cx="270" cy="791" r="7" fill="#ccd5dc"/><circle cx="528" cy="791" r="7" fill="#ccd5dc"/><circle cx="554" cy="791" r="7" fill="#ccd5dc"/><rect x="30" y="834" width="205" height="70" rx="9" fill="#e0f2fe"/>
+<text x="45" y="861" class="label" style="fill:#0369a1">D4 connects to P36</text>
+<text x="45" y="888" class="small">on the RIGHT header.</text>
+<text x="750" y="216" class="label">CAMERA TO BOARD CONNECTIONS</text>
+<text x="750" y="246" class="small">FPC numbers follow your GC2145 connector drawing.</text>
+<rect x="742" y="267" width="818" height="48" rx="8" fill="#dce6ee"/>
+<text x="764" y="299" class="th">Signal</text><text x="970" y="299" class="th">FPC pin</text><text x="1110" y="299" class="th">Connect to</text><text x="1340" y="299" class="th">Action</text><rect x="742" y="315" width="818" height="33" fill="#ffffff"/>
+ <text x="764" y="340" class="td" style="fill:#0369a1">D0</text>
+ <text x="1004" y="340" class="td">19</text>
+ <text x="1110" y="340" class="td bold" style="fill:#0369a1">P32</text>
+ <text x="1340" y="339" class="small">Move from P4</text><rect x="742" y="348" width="818" height="33" fill="#eaf0f5"/>
+ <text x="764" y="373" class="td" style="fill:#0369a1">D1</text>
+ <text x="1004" y="373" class="td">21</text>
+ <text x="1110" y="373" class="td bold" style="fill:#0369a1">P33</text>
+ <text x="1340" y="372" class="small">Move from P5</text><rect x="742" y="381" width="818" height="33" fill="#ffffff"/>
+ <text x="764" y="406" class="td" style="fill:#0369a1">D2</text>
+ <text x="1004" y="406" class="td">22</text>
+ <text x="1110" y="406" class="td bold" style="fill:#0369a1">P34</text>
+ <text x="1340" y="405" class="small">Move from P6</text><rect x="742" y="414" width="818" height="33" fill="#eaf0f5"/>
+ <text x="764" y="439" class="td" style="fill:#0369a1">D3</text>
+ <text x="1004" y="439" class="td">20</text>
+ <text x="1110" y="439" class="td bold" style="fill:#0369a1">P35</text>
+ <text x="1340" y="438" class="small">Move from P7</text><rect x="742" y="447" width="818" height="33" fill="#ffffff"/>
+ <text x="764" y="472" class="td" style="fill:#0369a1">D4</text>
+ <text x="1004" y="472" class="td">18</text>
+ <text x="1110" y="472" class="td bold" style="fill:#0369a1">P36</text>
+ <text x="1340" y="471" class="small">Move from P8</text><rect x="742" y="480" width="818" height="33" fill="#eaf0f5"/>
+ <text x="764" y="505" class="td" style="fill:#0369a1">D5</text>
+ <text x="1004" y="505" class="td">16</text>
+ <text x="1110" y="505" class="td bold" style="fill:#0369a1">P37</text>
+ <text x="1340" y="504" class="small">Move from P9</text><rect x="742" y="513" width="818" height="33" fill="#ffffff"/>
+ <text x="764" y="538" class="td" style="fill:#0369a1">D6</text>
+ <text x="1004" y="538" class="td">14</text>
+ <text x="1110" y="538" class="td bold" style="fill:#0369a1">P38</text>
+ <text x="1340" y="537" class="small">Move from P12</text><rect x="742" y="546" width="818" height="33" fill="#eaf0f5"/>
+ <text x="764" y="571" class="td" style="fill:#0369a1">D7</text>
+ <text x="1004" y="571" class="td">12</text>
+ <text x="1110" y="571" class="td bold" style="fill:#0369a1">P39</text>
+ <text x="1340" y="570" class="small">Move from P13</text><rect x="742" y="579" width="818" height="33" fill="#ffffff"/>
+ <text x="764" y="604" class="td" style="fill:#c2410c">MCLK</text>
+ <text x="1004" y="604" class="td">13</text>
+ <text x="1110" y="604" class="td bold" style="fill:#c2410c">P27</text>
+ <text x="1340" y="603" class="small">Move from P17</text><rect x="742" y="612" width="818" height="33" fill="#eaf0f5"/>
+ <text x="764" y="637" class="td" style="fill:#c2410c">PCLK</text>
+ <text x="1004" y="637" class="td">17</text>
+ <text x="1110" y="637" class="td bold" style="fill:#c2410c">P29</text>
+ <text x="1340" y="636" class="small">Move from P14</text><rect x="742" y="645" width="818" height="33" fill="#ffffff"/>
+ <text x="764" y="670" class="td" style="fill:#c2410c">HSYNC</text>
+ <text x="1004" y="670" class="td">9</text>
+ <text x="1110" y="670" class="td bold" style="fill:#c2410c">P30</text>
+ <text x="1340" y="669" class="small">Move from P15</text><rect x="742" y="678" width="818" height="33" fill="#eaf0f5"/>
+ <text x="764" y="703" class="td" style="fill:#c2410c">VSYNC</text>
+ <text x="1004" y="703" class="td">7</text>
+ <text x="1110" y="703" class="td bold" style="fill:#c2410c">P31</text>
+ <text x="1340" y="702" class="small">Move from P16</text><rect x="742" y="711" width="818" height="33" fill="#ffffff"/>
+ <text x="764" y="736" class="td" style="fill:#15803d">SDA</text>
+ <text x="1004" y="736" class="td">3</text>
+ <text x="1110" y="736" class="td bold" style="fill:#15803d">P21</text>
+ <text x="1340" y="735" class="small">Keep</text><rect x="742" y="744" width="818" height="33" fill="#eaf0f5"/>
+ <text x="764" y="769" class="td" style="fill:#15803d">SCL</text>
+ <text x="1004" y="769" class="td">5</text>
+ <text x="1110" y="769" class="td bold" style="fill:#15803d">P22</text>
+ <text x="1340" y="768" class="small">Keep</text><rect x="742" y="777" width="818" height="33" fill="#ffffff"/>
+ <text x="764" y="802" class="td" style="fill:#15803d">RESET</text>
+ <text x="1004" y="802" class="td">6</text>
+ <text x="1110" y="802" class="td bold" style="fill:#15803d">P23</text>
+ <text x="1340" y="801" class="small">Keep</text><rect x="742" y="810" width="818" height="33" fill="#eaf0f5"/>
+ <text x="764" y="835" class="td" style="fill:#15803d">PWDN</text>
+ <text x="1004" y="835" class="td">8</text>
+ <text x="1110" y="835" class="td bold" style="fill:#15803d">P24</text>
+ <text x="1340" y="834" class="small">Keep</text><text x="750" y="876" class="small">SDA P21 + SCL P22 use software I²C in this firmware.</text>
+<rect x="40" y="946" width="1520" height="167" rx="14" fill="white" stroke="#c7d3df" stroke-width="2"/>
+<text x="62" y="980" class="label">CAMERA POWER — use the regulators in your drawing</text>
+<text x="62" y="1015" class="sub">FPC 4 (AVDD) + FPC 11 (DOVDD) → regulated 2.8 V</text>
+<text x="62" y="1049" class="sub">FPC 10 (DVDD) → regulated 1.8 V  ·  FPC 2 + 15 (GND) → common ground</text>
+<text x="62" y="1084" class="label" style="fill:#b42318">Never connect the camera power rails directly to 5 V. Verify FPC contact orientation.</text>
+<text x="40" y="1144" class="small">Exact vector companion to your schematic. GPIO assignments checked against Beken BK7258 GPIO map, SDK release/v3.1.1.11.</text>
+</svg>

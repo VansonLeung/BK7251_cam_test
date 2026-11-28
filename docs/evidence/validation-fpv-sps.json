@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-28",
+  "firmware_sha256": "1438e0057b9eec4432ce0d8b395d6c42885ac00300a89e6285104aa5247736cc",
+  "change": "Signal zero frame reordering and one decoded frame buffer in the BK7258 Baseline SPS; preserve compressed image data",
+  "configured_codec": "h264",
+  "requested_fps": 15,
+  "measured_capture_fps": 15.6,
+  "resolution": [
+    640,
+    480
+  ],
+  "hardware_health": {
+    "observed_frames": 880,
+    "invalid_frames": 0,
+    "log": "fpv-sps-diag.log"
+  },
+  "hardware_clip": {
+    "path": "fpv-sps-board.h264",
+    "decoded_frames": 4,
+    "strict_decode": "passed",
+    "max_num_reorder_frames": 0,
+    "max_dec_frame_buffering": 1,
+    "headers": "fpv-sps-board-headers.log",
+    "probe": "fpv-sps-board-ffprobe.json"
+  },
+  "pixel_equivalence": "Strictly decoded frame MD5s before/after rewriting the same hardware fixture are identical; all non-SPS NALs also identical",
+  "tests": {
+    "sps_cases_passed": 3,
+    "http_cases_passed": 9,
+    "rtp_rtsp_cases_passed": 6,
+    "browser_first_frame_no_lookahead": "passed"
+  },
+  "phone_before_change": "iPhone VLC continuous playback, approximately 2 seconds behind live; cache reduction alone still approximately 1\u20132 seconds",
+  "phone_after_change": "User confirmed lower delay, still approximately one second, on iPhone VLC after reopening with reduced cache",
+  "sender_before_change": {
+    "max_application_send_age_ms": 10,
+    "successful_access_units": 715,
+    "local_send_failures": 47,
+    "note": "Local failures are not measured over-air packet loss; errno diagnostics added in this build"
+  },
+  "latency_caveat": "The VLC source can infer 16 frames from the original SPS; this is an explanation to test, not proof of the exact delay in the installed iPhone app.",
+  "previous_working_image": "known-good/fpv-rtp-first/firmware.bin",
+  "phone_after_change_seconds_user_estimate": 1,
+  "live_sender_observation": {
+    "frames": 33,
+    "local_send_failures": 8,
+    "last_errno": 12,
+    "errno_name": "ENOMEM",
+    "max_application_send_age_ms": 9,
+    "log": "fpv-sps-live-diag.log"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-28",
+  "timezone": "Asia/Hong_Kong",
+  "host": "macOS arm64",
+  "source": "Export of staged Git files into an initially empty directory; no preexisting vendor checkout, virtual environment or project build outputs",
+  "setup": {
+    "status": "passed",
+    "sdk_url": "https://github.com/bekencorp/bk_avdk_smp.git",
+    "sdk_commit": "a4a71ea1482d4c42d0e1bfc4f983b30f529b7be4",
+    "sdk_fetched_from_remote": true,
+    "python_dependency": "pyserial==3.5",
+    "flasher": "tyutool 3.2.10 macOS arm64; archive checksum verified",
+    "docker_platform": "linux/amd64",
+    "docker_image": "bekencorp/armino-idk:1.5@sha256:5c85a6428490220c796a77a2d72bd7371be409b55e0f9a1e844a7b7a8066c1ed",
+    "docker_pull": "passed; verified registry digest and reused cached image layers"
+  },
+  "build": {
+    "command": "./tools/build.sh",
+    "status": "passed",
+    "firmware_sha256": "7ed6f244af50f783ffb6275aa15730108289e1e46b674025119f3332ef6d4d7a",
+    "firmware_bytes": 1937248,
+    "sdk_patch_reverse_check": "passed; expected I2C patch is applied",
+    "local_log": "artifacts/fresh-checkout/artifacts/build-validation.log"
+  },
+  "host_checks": {
+    "http_cases_passed": 9,
+    "rtp_rtsp_cases_passed": 6,
+    "h264_header_cases_passed": 3,
+    "local_send_budget_scenarios_passed": 8,
+    "browser_first_frame_without_lookahead": "passed",
+    "four_frame_browser_mux_and_strict_mp4_decode": "passed",
+    "browser_first_frame_mp4_strict_decode": "passed",
+    "fixture_source": "tests/fixtures; no board required"
+  },
+  "hardware_flashed": false,
+  "scope": "Build and host-software validation only. Camera capture and wireless playback results refer to the earlier hardware test records."
+}

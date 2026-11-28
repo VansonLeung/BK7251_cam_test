@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FPV latency reference</title>
+<style>
+body{margin:0;background:#080808;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:5vh 3vw}
+time{font:700 clamp(36px,10vw,160px) ui-monospace,monospace;font-variant-numeric:tabular-nums;display:block;margin:8vh 0}
+#pulse{height:8vh;background:#ef4444;margin:3vh auto;max-width:1000px}p{font-size:clamp(16px,2vw,24px);max-width:1000px;margin:1em auto;color:#ccc}
+button{font:inherit;padding:10px 20px}
+</style>
+<h1>FPV latency reference</h1><time id="clock"></time><div id="pulse"></div>
+<p>Point the GC2145 at this screen. View the stream on your phone. Photograph this timer and the phone screen together with another camera.</p>
+<p>Subtract the time shown inside the phone's video from the direct timer in the same photograph. Repeat several times. This measures the complete video delay, including the screen and camera.</p>
+<button id="fullscreen">Fullscreen</button>
+<script>
+const clock=document.querySelector('#clock'),pulse=document.querySelector('#pulse');
+function update(){const d=new Date();clock.textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':')+'.'+String(d.getMilliseconds()).padStart(3,'0');pulse.style.background=d.getMilliseconds()<500?'#ef4444':'#2563eb';requestAnimationFrame(update)}
+document.querySelector('#fullscreen').onclick=()=>document.documentElement.requestFullscreen?.();update();
+</script></html>

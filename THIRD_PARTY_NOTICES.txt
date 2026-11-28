@@ -1,0 +1,7 @@
+The project configuration files, CP startup code, and dvp_frame_list.c/.h
+are derived from Beken Corporation's Armino SMP SDK, release/v3.1.1.11:
+https://github.com/bekencorp/bk_avdk_smp/tree/release/v3.1.1.11/projects/dvp_example
+
+Those files are licensed under the Apache License, Version 2.0.
+Original copyright notices are retained in the imported source files.
+The full license is included in LICENSE-BEKEN.txt.

@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-28",
+  "firmware_sha256": "bcd509be72a92596d5e5caa05740096b08e6cd6b9d8a772a531a2c1a11370882",
+  "changes": [
+    "Explicit zero-reorder and one-decoded-frame-buffer SPS limits",
+    "Retry locally unaccepted UDP datagrams for buffer pressure within an 8 ms per-packet window; retain 120 ms access-unit age checks",
+    "Expose sender pressure and recovery counters"
+  ],
+  "current_codec": "h264",
+  "resolution": [
+    640,
+    480
+  ],
+  "requested_fps": 15,
+  "measured_capture_fps": 15.6,
+  "health": {
+    "frames": 1014,
+    "invalid": 0,
+    "log": "fpv-retry-live-diag.log"
+  },
+  "live_iphone_vlc_sender": {
+    "active": 1,
+    "frames": 116,
+    "packets": 1124,
+    "octets": 1058566,
+    "dropped": 1,
+    "last_age_ms": 2,
+    "max_age_ms": 13,
+    "send_errors": 1,
+    "deadline_drops": 0,
+    "last_errno": 12,
+    "retries": 15,
+    "recovered_packets": 3
+  },
+  "phone_playback": "User confirms smooth playback, still about one second of visible delay",
+  "receiver": "iPhone VLC, Network caching Level = Lowest latency",
+  "end_to_end_latency": "User estimate only; no glass-to-glass timer measurement yet",
+  "tests": {
+    "http_cases": 9,
+    "rtp_rtsp_cases": 6,
+    "sps_cases": 3,
+    "local_send_budget_scenarios": 8,
+    "browser_no_lookahead": "passed"
+  },
+  "sps_hardware_decode_evidence": "fpv-sps-board.h264 from preceding build with identical SPS code: four frames decoded strictly, reorder=0 and decoded buffer=1",
+  "limits": [
+    "Browser delay is approximately 100 ms by user report; EasyPlayer also feels near-immediate with occasional hiccups. Controlled glass-to-glass measurement method was not specified.",
+    "25/30 FPS still unreliable on this assembly",
+    "Wireless endurance testing not completed"
+  ],
+  "pending": "Correlate occasional EasyPlayer hiccups with live sender/receiver observations; browser latency is approximately 100 ms by user report",
+  "previous_working_image": "known-good/fpv-rtp-first/firmware.bin",
+  "phone_safari_comparison": "User first confirmed browser noticeably faster than iPhone VLC, then reported approximately 100 ms delay with browser H.264 at 15 FPS",
+  "phone_easyplayer_comparison": {
+    "receiver": "iPhone EasyPlayer RTSP",
+    "user_report": "Almost zero perceived latency; occasional brief hiccups between frames",
+    "measurement": "Qualitative user observation; no numerical glass-to-glass measurement",
+    "preferred_viewer": "EasyPlayer RTSP for current FPV testing"
+  },
+  "latest_camera_health": {
+    "frames": 8599,
+    "invalid": 0,
+    "measured_capture_fps": 15.6,
+    "log": "fpv-easyplayer-diag-1.log"
+  },
+  "last_recorded_rtp_session": {
+    "active_when_observed": false,
+    "completed_access_units": 364,
+    "local_send_failures": 9,
+    "recovered_packets": 27,
+    "max_application_send_age_ms": 38,
+    "last_errno": 12,
+    "receiver_attribution": "Unconfirmed; stream was closed at observation"
+  },
+  "phone_browser_latency": {
+    "codec": "h264",
+    "requested_fps": 15,
+    "delay_ms_user_reported": 100,
+    "method": "User-reported approximate delay; measurement method not specified"
+  }
+}
