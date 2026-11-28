@@ -199,22 +199,49 @@ The packetizer follows [RFC 6184](https://www.rfc-editor.org/rfc/rfc6184);
 RTP/RTCP header and reporting fields follow [RFC 3550](https://www.rfc-editor.org/rfc/rfc3550).
 This is a small live-video server, not a complete RTSP/RTCP implementation.
 
-For a computer already connected to the camera AP, an example receiver is:
+For a computer already connected to the camera AP, start with this FFplay
+comparison command. Keep **H.264 / 15 FPS** selected and close other video
+viewers before testing:
 
 ```sh
 ffplay -rtsp_transport udp -fflags nobuffer -flags low_delay \
-  -max_delay 0 -reorder_queue_size 0 -analyzeduration 0 -probesize 32768 \
-  -framedrop 'rtsp://192.168.4.1:554/live'
+  -max_delay 0 -reorder_queue_size 0 \
+  -analyzeduration 0 -probesize 32768 \
+  -an -sync video -framedrop \
+  'rtsp://192.168.4.1:554/live'
 ```
 
-Another example which starts with a 30ms RTP reordering window:
+The previous command without `-sync video` produced up to approximately one
+second of delay by user report, despite disabling RTP reordering. `-an`
+disables audio, and `-sync video` selects video as the playback clock. FFplay
+can otherwise fall back to an external clock for a video-only stream and slow
+playback when its queues are thin. This is a plausible contributor to test;
+the revised command has not yet been confirmed to reduce delay on this setup.
+[FFplay clock implementation](https://github.com/FFmpeg/FFmpeg/blob/n8.1.2/fftools/ffplay.c#L1384-L1428).
+
+Fully close and reopen FFplay for each comparison. Check motion immediately
+after opening and after about 30 seconds to distinguish an initial offset
+from delay that grows during playback.
+
+After establishing the baseline delay, try this **30 ms RTP reordering
+window** to compare hiccup frequency against responsiveness:
 
 ```sh
 ffplay -rtsp_transport udp -fflags nobuffer -flags low_delay \
   -max_delay 30000 -reorder_queue_size 64 \
   -analyzeduration 0 -probesize 32768 \
-  -framedrop 'rtsp://192.168.4.1:554/live'
+  -an -sync video -framedrop \
+  'rtsp://192.168.4.1:554/live'
 ```
+
+`-max_delay` is in microseconds: use `20000`, `30000` or `50000` for a
+20, 30 or 50 ms experiment. `-reorder_queue_size 64` permits up to 64 RTP
+packets, not 64 frames. This allows a short wait for missing sequence numbers;
+it does not impose a fixed playback delay or bound total camera-to-screen
+latency. It may help late or out-of-order packets, but cannot recover packets
+that never arrive. `-framedrop` still permits dropping late video frames to
+stay in sync. [FFmpeg RTSP options](https://ffmpeg.org/ffmpeg-protocols.html#rtsp),
+[FFplay frame dropping](https://ffmpeg.org/ffplay.html#Advanced-options).
 
 For a repeatable latency measurement, open `tools/latency_target.html` in a
 browser on this computer (`open tools/latency_target.html`), then put that
