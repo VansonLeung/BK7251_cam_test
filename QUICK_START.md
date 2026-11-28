@@ -4,6 +4,8 @@ Build and run the NiceMCU-WB5E Wi-Fi camera from a fresh source checkout.
 The validated host is **macOS on Apple Silicon**; the board has **8 MB flash**.
 The current reliable video profile is 640×480 H.264 at a requested 15 FPS
 (approximately 15.6 capture FPS). Higher-rate options remain experimental.
+The requested 20 FPS profile produced user-reported colour degradation and
+hiccups almost every second; it is not the recommended operating profile.
 
 **1. Prepare the Mac**
 
@@ -96,13 +98,16 @@ the connection when warned that it has no Internet access.
   and restart if the active setting differs. Rejoin the Wi-Fi if needed.
 - RTSP player: select H.264 first, close browser video, and open
   **rtsp://192.168.4.1:554/live** using **UDP/RTP**. EasyPlayer on iPhone gave
-  very low perceived delay, with occasional hiccups. RTP over RTSP/TCP is not
+  very low perceived delay, with occasional apparent single-frame skips
+  between otherwise smooth frames. RTP over RTSP/TCP is not
   implemented in this build.
 
 The browser uses HTTP/TCP and currently gives the best reported combination
 of continuity and responsiveness: approximately 100 ms user-estimated delay.
 See the [test results and FPV recommendations](docs/testing-results.md) for
 the prototype photo, limitations, UDP tuning ideas and RC car/drone choices.
+That report also explains why native WFB-ng radio operation is unsupported on
+stock iOS/macOS and how an external Linux receiver can feed an Apple viewer.
 
 **Optional host checks**
 

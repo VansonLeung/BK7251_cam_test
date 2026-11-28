@@ -1,0 +1,28 @@
+{
+  "date_recorded": "2026-11-28",
+  "timezone": "Asia/Hong_Kong",
+  "evidence_type": "User-reported viewing observations; no new instrumented run",
+  "requested_20_fps_profile": {
+    "requested_fps": 20,
+    "actual_capture_fps_measured": null,
+    "actual_display_fps_measured": null,
+    "viewer_and_transport": "Not separately identified for this observation",
+    "colour_quality": "Colour degradation",
+    "hiccup_frequency": "Almost every second",
+    "assessment": "Unsuitable as the current FPV baseline; retain the tested 15 FPS profile"
+  },
+  "easyplayer_hiccup_clarification": {
+    "receiver": "iPhone EasyPlayer RTSP",
+    "codec": "h264",
+    "transport": "RTP/UDP",
+    "user_description": "Suddenly skipping or appearing to miss one frame between otherwise smooth frames",
+    "scope": "Perceived single-frame discontinuity; exact missing frame or packet count was not measured",
+    "frequency": "Occasional in the earlier EasyPlayer report; distinct from the almost-every-second observation at the requested 20 FPS setting"
+  },
+  "current_recommended_baseline": {
+    "codec": "h264",
+    "requested_fps": 15,
+    "viewer": "iPhone browser over HTTP/TCP",
+    "basis": "Earlier user report of approximately 100 ms delay and no visible hiccups"
+  }
+}

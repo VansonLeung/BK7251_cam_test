@@ -34,6 +34,10 @@ not resolve it. The 20/25/30 options are labelled experimental; selecting a
 number does not establish that actual capture rate. Use 10 or 15 FPS to recover.
 Long-duration and power-cycle reliability have not been established.
 
+The user subsequently tested the requested **20 FPS** profile and reported
+**colour degradation and hiccups almost every second**. Actual delivered FPS
+was not measured in that observation. Keep **15 FPS** as the current baseline.
+
 The original full 8 MB flash backup and SHA-256 remain in
 `artifacts/factory-flash.bin` and `artifacts/factory-flash.bin.sha256`.
 USB serial is currently `/dev/cu.usbserial-10`; its name can change after
@@ -115,8 +119,10 @@ make that estimate repeatable.
 
 **iPhone FPV receiver results:** the user subsequently tested **EasyPlayer
 RTSP** with `rtsp://192.168.4.1:554/live` and reported almost zero perceived
-latency, with occasional brief hiccups. This is a qualitative observation;
-no numerical glass-to-glass latency has been measured. Keep H.264 / 15 FPS.
+latency, with occasional brief hiccups. The user clarified that each hiccup
+looks like a sudden single-frame skip between otherwise smooth frames,
+rather than a prolonged freeze. The missing-frame count and numerical
+glass-to-glass latency have not been measured. Keep H.264 / 15 FPS.
 The low-latency firmware is preserved with its checksum and validation at
 `artifacts/known-good/fpv-easyplayer/`.
 
@@ -128,6 +134,13 @@ H.264/TCP, making it the current baseline for the toy car. EasyPlayer remains
 an alternative RTP receiver with very low perceived latency and occasional
 hiccups. Keep the current firmware and sensor settings for subsequent
 comparisons.
+
+WFB-ng is not a native radio-link option for this stock iPhone/macOS setup;
+its supported stack uses Linux and compatible raw Wi-Fi hardware/drivers.
+An external Linux receiver can forward recovered video to an Apple device
+over ordinary IP. See the [platform explanation and receiver choices](docs/testing-results.md)
+for the distinction between native radio support and using a phone or Mac as
+a display.
 
 The camera diagnostic after that report showed 15.6 FPS and zero invalid frames
 (8,599 captured). The last recorded RTP session was closed at observation and
@@ -288,7 +301,7 @@ and sensor clock values. A saved setting becomes active after reboot.
 | --- | --- | --- | --- | --- |
 | 10 | FPS20 | 15 MHz | 84 / 03 | ~10.2 FPS |
 | 15 | FPS30 | 15 MHz | 84 / 03 | ~15.6 FPS |
-| 20 | FPS30 | 16 MHz | 85 / 87 | Experimental |
+| 20 | FPS30 | 16 MHz | 85 / 87 | User reports colour degradation and hiccups almost every second |
 | 25 | FPS30 | 20 MHz | 85 / 87 | Transient 25 FPS; unreliable startup |
 | 30 | FPS30 | 24 MHz | 85 / 87 | Experimental; not verified |
 

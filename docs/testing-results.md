@@ -7,6 +7,8 @@ prototype. The strongest overall result is browser H.264 over HTTP/TCP at
 640×480 and a requested 15 FPS: the user reported approximately 100 ms delay
 and no visible hiccups in the latest comparison. EasyPlayer RTSP provides very
 low perceived delay over RTP/UDP, with occasional brief interruptions.
+The user subsequently reported colour degradation and hiccups almost every
+second with the requested 20 FPS profile; retain 15 FPS as the baseline.
 
 **Test hardware**
 
@@ -17,9 +19,10 @@ camera adapter, development board, breadboard and jumper wiring. Individual
 pin connections and supply voltages should be checked against the
 [corrected wiring guide](wiring.md); the photograph alone does not verify them.
 
-The tested configuration uses approximately 10 cm Dupont camera wires, the
-stable 15 MHz camera clock, and a direct connection from the iPhone to the
-board's `BK7258-Camera` Wi-Fi network. Browser playback is available at
+The assembly uses approximately 10 cm Dupont camera wires and a direct
+connection from the iPhone to the board's `BK7258-Camera` Wi-Fi network.
+The stable 15 FPS baseline uses a 15 MHz camera clock. Browser playback is
+available at
 `http://192.168.4.1/`; the RTSP address is
 `rtsp://192.168.4.1:554/live`.
 
@@ -28,14 +31,22 @@ board's `BK7258-Camera` Wi-Fi network. Browser playback is available at
 | Receiver and video path | User-observed delay | Playback result |
 | --- | --- | --- |
 | iPhone browser, H.264 over HTTP/TCP, 640×480, requested 15 FPS | Approximately 100 ms | Clear and continuous; no hiccups observed in the latest comparison |
-| iPhone EasyPlayer RTSP, H.264 over RTP/UDP | Almost immediate by perception; no numerical measurement | Occasional brief hiccups |
+| iPhone EasyPlayer RTSP, H.264 over RTP/UDP | Almost immediate by perception; no numerical measurement | Occasional sudden skips, appearing as one missing frame between otherwise smooth frames |
 | iPhone VLC, H.264 over RTP/UDP | Initially about 2 seconds; about 1 second after low-delay changes, with Lowest latency selected | Smooth, but visibly delayed |
+| Requested 20 FPS profile; viewer and transport not separately identified for this observation | Not measured | Colour degradation and hiccups almost every second; unsuitable as the current FPV baseline |
 | Experimental higher-rate profiles | No dependable operating point established | A transient 25 FPS result did not start reliably after reboot; reliable 25/30 FPS remains unachieved |
 
 The latency figures are user estimates, with no controlled camera-to-screen
 measurement method recorded. EasyPlayer's qualitative result cannot be ranked
 numerically against the browser's approximately 100 ms estimate. In this build,
 RTSP negotiates RTP over UDP; RTP interleaved over RTSP/TCP is not implemented.
+
+The EasyPlayer skip description is a visual observation, not a counted frame
+loss measurement. It distinguishes a brief discontinuity in otherwise smooth
+motion from a prolonged playback freeze. The actual capture/display FPS at the
+20 FPS setting was not recorded, so the selected rate must not be treated as
+20 delivered FPS. The [follow-up observations](evidence/playback-followup.json)
+record these distinctions separately from the earlier firmware counters.
 
 **Firmware and decoder evidence**
 
@@ -68,6 +79,13 @@ and justify controlled trials on a slow RC toy car. Browser H.264/15 FPS is
 the current baseline because it combines low reported delay with the best
 reported continuity.
 
+The 20 FPS observation fails both image-quality and continuity expectations.
+Possible causes include sensitivity to the faster sensor/DVP timing, encoder
+or sender pressure, and receiver handling of damaged or late pictures. The
+colour change alone cannot distinguish these causes or establish a Wi-Fi
+fault. Compare the same scene and receiver at 15 versus 20 FPS while recording
+capture health, sender pressure and decoded samples before choosing a remedy.
+
 At 15.6 FPS, each frame interval is approximately 64 ms. An overall delay around
 100 ms is technically plausible with short processing and playback queues;
 it is not a verified maximum. The substantial difference between VLC and
@@ -97,6 +115,13 @@ first firmware experiments. Correlate the time of each visible interruption
 with local send errors, frame age and receiver packet-loss reports where
 available. A clean camera capture counter alone cannot identify network or
 decoder failures.
+
+An apparent single-frame skip can result from a missing or late encoded
+picture, decoder recovery, or the player's decision to discard a late picture
+to stay live. It does not establish that exactly one RTP packet was lost:
+one H.264 picture may span many packets. Compare RTP sequence gaps with
+decoder/display counters to distinguish these possibilities. A larger jitter
+buffer may smooth timing variation but cannot recreate lost data by itself.
 
 Current protections already include a maximum UDP payload of 1,200 bytes,
 an eight-frame GOP, stale-frame checks, RTCP PLI handling, and retries of
@@ -131,11 +156,45 @@ path.
 | Drone flown primarily through the video feed | Current build is not yet qualified | Bounded picture age, dependable motion updates, fast loss recovery and validated coverage |
 | Fast RC car or racing drone | Evaluate a purpose-built FPV link | Reliable 15 FPS and unmeasured worst-case stalls currently limit this prototype |
 
-Specialized Wi-Fi FPV links can use a different architecture from an ordinary
-phone-connected access point. PX4 documents WFB-ng using raw Wi-Fi transport;
-adopting it would require compatible hardware and receiver software, rather
-than changing an RTSP option on this board.
-[PX4 Wi-Fi video link documentation](https://docs.px4.io/main/en/companion_computer/video_streaming_wfb_ng_wifi).
+**WFB-ng limitations on iOS and macOS**
+
+Stock iOS and macOS cannot serve as supported native WFB-ng radio endpoints
+using their built-in Wi-Fi. This is a radio-driver and software-support
+limitation, not an H.264 decoding limitation. WFB-ng's supported stack is
+Linux-based, with compatible Wi-Fi hardware and drivers. Its radio link uses
+raw 802.11 frames without normal access-point association, with monitor-mode
+reception and packet injection for transmission. Receive-only operation does
+not itself require injection. [WFB-ng supported platforms](https://github.com/svpcom/wfb-ng/releases),
+[radio hardware requirements](https://github.com/svpcom/wfb-ng/wiki/WiFi-hardware),
+[PX4 radio-link explanation](https://docs.px4.io/main/en/companion_computer/video_streaming_wfb_ng_wifi).
+
+For an ordinary iOS app, Apple's public Wi-Fi APIs provide defined accessory,
+network-joining and peer-networking functions, rather than the arbitrary
+monitor/injection control needed for this radio stack. Wi-Fi Aware or Apple
+peer-to-peer networking is not WFB-ng. My engineering conclusion is that an
+iPhone should remain an IP video receiver in this design, rather than being
+treated as the raw-radio endpoint. [Apple iOS Wi-Fi API overview](https://developer.apple.com/documentation/technotes/tn3111-ios-wifi-api-overview).
+
+macOS does provide low-level Wi-Fi capture for diagnostics on supported
+hardware. That capability does not supply a supported WFB-ng port or the
+Linux radio-driver stack. Merely installing a player, attaching a generic USB
+Wi-Fi dongle, or running Docker with ordinary virtual networking does not
+establish WFB-ng radio compatibility. This is a current support assessment,
+not a claim that all future ports or custom hardware are impossible.
+[Apple Wi-Fi packet tracing](https://developer.apple.com/documentation/network/recording-a-wi-fi-packet-trace).
+
+An iPhone or Mac can still display video from an external Linux WFB-ng ground
+receiver that forwards the recovered stream over ordinary IP, using a
+compatible player and stream format. The extra forwarding and playback path
+needs its own latency test. A Linux VM with a compatible adapter passed
+directly to it would likewise be a separate Linux-radio arrangement, not
+native macOS support, and has not been validated here.
+
+The BK7258 firmware currently implements a conventional Wi-Fi AP and IP
+streaming, not a WFB-ng transmitter. Adopting WFB-ng would therefore require
+compatible equipment on the vehicle side as well as the ground side. For the
+present phone-direct toy-car design, retain ordinary Wi-Fi with the tested
+browser or RTSP paths.
 
 For an RC FPV app, display loss of live video clearly instead of silently
 presenting a frozen picture as current. Keep command handling independent of
