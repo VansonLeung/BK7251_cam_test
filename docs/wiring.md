@@ -4,8 +4,10 @@ Power off before moving wires. Use the **P labels printed in the supplied
 board pinout**, not the module-symbol pin numbers or header row numbers.
 Board orientation: antenna at top, USB-C at bottom, component side facing you.
 
-Open the checked [PNG wiring diagram](images/bk7258-gc2145-wiring.png) or
-[editable SVG](images/bk7258-gc2145-wiring.svg). These are exact vector drawings.
+![Corrected BK7258 NiceMCU-WB5E to GC2145 wiring diagram](images/bk7258-gc2145-wiring.png)
+
+Open the [full-size PNG](images/bk7258-gc2145-wiring.png) or
+[editable SVG](images/bk7258-gc2145-wiring.svg). The PNG is rendered from the SVG.
 The experimental AI edits displayed in chat contain small-label errors and
 must not be used as wiring references.
 

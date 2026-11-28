@@ -8,6 +8,9 @@ snapshots in MJPEG mode.
 Start with [QUICK_START.md](QUICK_START.md) for a fresh macOS Apple Silicon
 checkout, vendor download, Docker setup, build, backup and first viewing steps.
 
+Follow the [corrected wiring guide](docs/wiring.md) for the BK7258 pin mapping,
+camera power connections and wiring diagram.
+
 See the [testing results and FPV recommendations](docs/testing-results.md)
 for the prototype photograph, playback comparisons, engineering assessment,
 RTP/UDP hiccup improvements, and RC car versus drone usage considerations.
