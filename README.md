@@ -207,6 +207,15 @@ ffplay -rtsp_transport udp -fflags nobuffer -flags low_delay \
   -framedrop 'rtsp://192.168.4.1:554/live'
 ```
 
+Another example which starts with a 30ms RTP reordering window:
+
+```sh
+ffplay -rtsp_transport udp -fflags nobuffer -flags low_delay \
+  -max_delay 30000 -reorder_queue_size 64 \
+  -analyzeduration 0 -probesize 32768 \
+  -framedrop 'rtsp://192.168.4.1:554/live'
+```
+
 For a repeatable latency measurement, open `tools/latency_target.html` in a
 browser on this computer (`open tools/latency_target.html`), then put that
 running millisecond timer in the
